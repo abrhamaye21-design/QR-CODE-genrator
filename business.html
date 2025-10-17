@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="business.css">
+    <title>BizCard Pro - Digital Business Card Generator</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">💼</span>
+                <span class="logo-text">BizCard Pro</span>
+            </div>
+            <div class="tagline">Create Stunning Digital Business Cards</div>
+        </div>
+
+        <div class="main-content">
+            <!-- Business Card Preview -->
+            <div class="card-preview-section">
+                <h2>🎨 Live Preview</h2>
+                <div class="business-card">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div class="avatar-container">
+                                <div class="avatar-wrapper">
+                                    <div class="avatar-placeholder" id="avatarPlaceholder">
+                                        <span class="avatar-icon">👤</span>
+                                        <span class="avatar-text">Add Photo</span>
+                                    </div>
+                                    <img id="avatarImage" class="avatar-image" style="display: none;" alt="Profile Photo">
+                                    <div class="avatar-overlay">
+                                        <span class="avatar-overlay-icon">📷</span>
+                                        <span class="avatar-overlay-text">Change Photo</span>
+                                    </div>
+                                </div>
+                                <input type="file" id="avatarInput" accept="image/*" class="avatar-input">
+                            </div>
+                            <div class="card-info">
+                                <h2 id="displayName" class="name">Your Name</h2>
+                                <p id="displayTitle" class="title">Your Title</p>
+                                <p id="displayCompany" class="company">Your Company</p>
+                            </div>
+                        </div>
+                        <div class="card-contact">
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <span id="displayPhone" class="contact-text">+123 456 7890</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <span id="displayEmail" class="contact-text">email@example.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">🌐</span>
+                                <span id="displayWebsite" class="contact-text">yourwebsite.com</span>
+                            </div>
+                            <div class="contact-item" id="addressDisplay" style="display: none;">
+                                <span class="contact-icon">📍</span>
+                                <span id="displayAddress" class="contact-text"></span>
+                            </div>
+                        </div>
+                        <div class="qr-section">
+                            <div id="cardQR" class="qr-container">
+                                <div class="qr-placeholder">
+                                    <span class="qr-icon">🔳</span>
+                                    <span class="qr-text">QR Code</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Actions -->
+                <div class="card-actions" id="cardActions" style="display: none;">
+                    <button class="action-btn download-card" onclick="downloadBusinessCard()">
+                        <span class="btn-icon">💾</span>
+                        Save QR Code
+                    </button>
+                    <button class="action-btn share-card" onclick="shareBusinessCard()">
+                        <span class="btn-icon">📤</span>
+                        Share Card
+                    </button>
+                    <button class="action-btn copy-vcard" onclick="copyVCard()">
+                        <span class="btn-icon">📋</span>
+                        Copy vCard
+                    </button>
+                    <button class="action-btn save-full" onclick="saveFullCard()">
+                        <span class="btn-icon">🖼️</span>
+                        Save Full Card
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="form-section">
+                <h2>✏️ Your Information</h2>
+                
+                <!-- Photo Upload Section -->
+                <div class="upload-section">
+                    <h3>📷 Profile Photo</h3>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <span class="upload-icon">📷</span>
+                            <span class="upload-text">Click to upload photo</span>
+                            <span class="upload-subtext">or drag and drop</span>
+                            <span class="upload-info">PNG, JPG up to 5MB</span>
+                        </div>
+                        <input type="file" id="photoUpload" accept="image/*" class="file-input">
+                    </div>
+                    <div class="upload-preview" id="uploadPreview" style="display: none;">
+                        <div class="preview-container">
+                            <img id="previewImage" class="preview-image" alt="Profile Preview">
+                            <div class="image-controls">
+                                <button class="control-btn remove-btn" onclick="removePhoto()">
+                                    <span>🗑️</span> Remove
+                                </button>
+                                <button class="control-btn rotate-btn" onclick="rotatePhoto()">
+                                    <span>🔄</span> Rotate
+                                </button>
+                                <button class="control-btn replace-btn" onclick="replacePhoto()">
+                                    <span>📁</span> Replace
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>👤 Full Name</label>
+                        <input type="text" id="name" placeholder="John Doe" onkeyup="updateCard()">
+                    </div>
+                    <div class="input-group">
+                        <label>💼 Job Title</label>
+                        <input type="text" id="title" placeholder="Senior Developer" onkeyup="updateCard()">
+                    </div>
+                    <div class="input-group">
+                        <label>🏢 Company</label>
+                        <input type="text" id="company" placeholder="Tech Corp Inc." onkeyup="updateCard()">
+                    </div>
+                    <div class="input-group">
+                        <label>📞 Phone</label>
+                        <input type="tel" id="phone" placeholder="+1 234 567 8900" onkeyup="updateCard()">
+                    </div>
+                    <div class="input-group">
+                        <label>📧 Email</label>
+                        <input type="email" id="email" placeholder="john@company.com" onkeyup="updateCard()">
+                    </div>
+                    <div class="input-group">
+                        <label>🌐 Website</label>
+                        <input type="url" id="website" placeholder="https://yourwebsite.com" onkeyup="updateCard()">
+                    </div>
+                    <div class="input-group">
+                        <label>📍 Address</label>
+                        <input type="text" id="address" placeholder="City, Country" onkeyup="updateCard()">
+                    </div>
+                    <div class="input-group">
+                        <label>💼 LinkedIn</label>
+                        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile" onkeyup="updateCard()">
+                    </div>
+                </div>
+
+                <!-- Design Options -->
+                <div class="design-options">
+                    <h3>🎨 Design Options</h3>
+                    <div class="color-options">
+                        <div class="color-option" data-color="#5107fc" onclick="changeCardColor(this)">
+                            <div class="color-preview" style="background: #5107fc;"></div>
+                            <span>Purple</span>
+                        </div>
+                        <div class="color-option" data-color="#FF6B6B" onclick="changeCardColor(this)">
+                            <div class="color-preview" style="background: #FF6B6B;"></div>
+                            <span>Red</span>
+                        </div>
+                        <div class="color-option" data-color="#4ECDC4" onclick="changeCardColor(this)">
+                            <div class="color-preview" style="background: #4ECDC4;"></div>
+                            <span>Teal</span>
+                        </div>
+                        <div class="color-option" data-color="#FFD93D" onclick="changeCardColor(this)">
+                            <div class="color-preview" style="background: #FFD93D;"></div>
+                            <span>Yellow</span>
+                        </div>
+                        <div class="color-option" data-color="#6BCF7F" onclick="changeCardColor(this)">
+                            <div class="color-preview" style="background: #6BCF7F;"></div>
+                            <span>Green</span>
+                        </div>
+                        <div class="color-option" data-color="#A459D1" onclick="changeCardColor(this)">
+                            <div class="color-preview" style="background: #A459D1;"></div>
+                            <span>Violet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="generate-btn" onclick="generateBusinessCard()">
+                    <span class="btn-icon">✨</span>
+                    Generate Digital Business Card
+                </button>
+            </div>
+        </div>
+
+        <!-- Share Modal -->
+        <div id="shareModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🚀 Share Your Business Card</h2>
+                    <span class="close" onclick="closeShareModal()">&times;</span>
+                </div>
+                <div class="share-options">
+                    <div class="share-option" onclick="shareViaWhatsApp()">
+                        <div class="share-icon whatsapp">💚</div>
+                        <span>WhatsApp</span>
+                    </div>
+                    <div class="share-option" onclick="shareViaEmail()">
+                        <div class="share-icon email">📧</div>
+                        <span>Email</span>
+                    </div>
+                    <div class="share-option" onclick="downloadBusinessCard()">
+                        <div class="share-icon download">💾</div>
+                        <span>Download QR</span>
+                    </div>
+                    <div class="share-option" onclick="saveFullCard()">
+                        <div class="share-icon image">🖼️</div>
+                        <span>Save Full Card</span>
+                    </div>
+                    <div class="share-option" onclick="copyVCard()">
+                        <div class="share-icon copy">📋</div>
+                        <span>Copy vCard</span>
+                    </div>
+                    <div class="share-option" onclick="shareCardImage()">
+                        <div class="share-icon share">📤</div>
+                        <span>Share Image</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="success-message">
+            <span class="success-icon">✅</span>
+            <span class="success-text"></span>
+        </div>
+    </div>
+
+    <!-- Include html2canvas for saving full card -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="business.js"></script>
+</body>
+</html>

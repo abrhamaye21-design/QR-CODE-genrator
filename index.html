@@ -1,0 +1,144 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>QR Genius - Advanced QR Code Generator</title>
+</head>
+<body>
+   <div class="container">
+        <!-- Header with Logo -->
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">🔷</span>
+                <span class="logo-text">QR Genius</span>
+            </div>
+            <div class="tagline">Create. Share. Impress.</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input type="text" class="input" placeholder="🔗 Enter URL, text, or contact info...">
+                    <button class="generate-btn" onclick="GenerateQR()">
+                        <span class="btn-icon">✨</span>
+                        Generate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Customization Panel -->
+            <div class="customization-panel">
+                <h3>🎨 Customize Your QR Code</h3>
+                <div class="custom-options">
+                    <div class="option-group">
+                        <label>Size</label>
+                        <select id="sizeSelect" class="select">
+                            <option value="150x150">Small</option>
+                            <option value="200x200" selected>Medium</option>
+                            <option value="300x300">Large</option>
+                            <option value="400x400">X-Large</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>Color</label>
+                        <select id="colorSelect" class="select">
+                            <option value="#5107fc">💜 Purple</option>
+                            <option value="#FF6B6B">❤️ Red</option>
+                            <option value="#4ECDC4">💚 Teal</option>
+                            <option value="#FFD93D">💛 Yellow</option>
+                            <option value="#6BCF7F">💚 Green</option>
+                            <option value="#FF9F43">🧡 Orange</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Display Area -->
+            <div class="qr-display-section">
+                <div class="qr-container">
+                    <div id="box" class="qr-box">
+                        <img src="" id="QRimg" alt="QR Code">
+                        <div id="placeholderText" class="placeholder">
+                            <div class="placeholder-icon">📱</div>
+                            <div class="placeholder-text">Your stunning QR code will appear here!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons" id="actionButtons" style="display: none;">
+                    <button class="action-btn download-btn" onclick="downloadQR()">
+                        <span class="action-icon">💾</span>
+                        <span>Save</span>
+                    </button>
+                    <button class="action-btn share-btn" onclick="shareQR()">
+                        <span class="action-icon">🚀</span>
+                        <span>Share</span>
+                    </button>
+                    <button class="action-btn copy-btn" onclick="copyQRToClipboard()">
+                        <span class="action-icon">📋</span>
+                        <span>Copy</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>⚡ Quick Templates</h3>
+                <div class="template-buttons">
+                    <button class="template-btn" onclick="setTemplate('website')">
+                        <span>🌐 Website</span>
+                    </button>
+                    <button class="template-btn" onclick="setTemplate('wifi')">
+                        <span>📶 WiFi</span>
+                    </button>
+                    <button class="template-btn" onclick="setTemplate('contact')">
+                        <span>👤 Contact</span>
+                    </button>
+                    <button class="template-btn" onclick="setTemplate('email')">
+                        <span>📧 Email</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Share Modal -->
+        <div id="shareModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🚀 Share Your QR Code</h2>
+                    <span class="close" onclick="closeShareModal()">&times;</span>
+                </div>
+                <div class="share-options">
+                    <div class="share-option" onclick="shareViaWhatsApp()">
+                        <div class="share-icon whatsapp">💚</div>
+                        <span>WhatsApp</span>
+                    </div>
+                    <div class="share-option" onclick="shareViaEmail()">
+                        <div class="share-icon email">📧</div>
+                        <span>Email</span>
+                    </div>
+                    <div class="share-option" onclick="downloadQR()">
+                        <div class="share-icon download">💾</div>
+                        <span>Download</span>
+                    </div>
+                    <div class="share-option" onclick="copyQRToClipboard()">
+                        <div class="share-icon copy">📋</div>
+                        <span>Copy Image</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Notification -->
+        <div id="successMessage" class="success-message">
+            <span class="success-icon">✅</span>
+            <span class="success-text"></span>
+        </div>
+   </div> 
+   <script src="app.js"></script>
+</body>
+</html>
